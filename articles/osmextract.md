@@ -113,7 +113,7 @@ working with `sf` objects, it makes sense to have the package loaded:
 ``` r
 
 library(sf)
-#> Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.4.0; sf_use_s2() is TRUE
+#> Linking to GEOS 3.14.1, GDAL 3.12.2, PROJ 9.7.1; sf_use_s2() is TRUE
 ```
 
 That gives you access to many functions for working with geographic
@@ -617,7 +617,7 @@ returned by `tools::R_user_dir("osmextract", "data")` (see
 ``` r
 
 oe_download_directory()
-#> [1] "/tmp/RtmpO27VEM"
+#> [1] "/tmp/Rtmpk3eoxB"
 ```
 
 Another relevant alternative for temporary downloads might be
@@ -789,7 +789,7 @@ sub-sections for an example.
 
 OSM data is usually described using several
 [*tags*](https://wiki.openstreetmap.org/wiki/Tags), i.e. pairs of two
-items: a *key* and a *value*. The code at lines 38, 58, 90, 108, and 126
+items: a *key* and a *value*. The code at lines 40, 60, 92, 110, and 128
 of the default `CONFIG` file determines, for each layer, which tags are
 explicitly reported as fields, while all the other tags are stored in
 the `other_tags` column (see
@@ -936,7 +936,7 @@ So, for example, the following code can be used for reading-in the
 ``` r
 
 oe_read(its_gpkg)
-#> Reading layer `lines' from data source `/tmp/RtmpO27VEM/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmpk3eoxB/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 189 features and 12 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1004,7 +1004,7 @@ will ignore the conversion step.
 ``` r
 
 oe_read(its_pbf, skip_vectortranslate = TRUE, quiet = FALSE)
-#> Reading layer `lines' from data source `/tmp/RtmpO27VEM/test_its-example.osm.pbf' using driver `OSM'
+#> Reading layer `lines' from data source `/tmp/Rtmpk3eoxB/test_its-example.osm.pbf' using driver `OSM'
 #> Simple feature collection with 189 features and 10 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1082,7 +1082,7 @@ its_lines = oe_get("ITS Leeds")
 #> The input place was matched with: ITS Leeds
 #> The chosen file was already detected in the download directory. Skip downloading.
 #> The corresponding gpkg file was already detected. Skip vectortranslate operations.
-#> Reading layer `lines' from data source `/tmp/RtmpO27VEM/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmpk3eoxB/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 189 features and 12 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1212,7 +1212,7 @@ oe_get("ITS Leeds", provider = "test", osmconf_ini = temp_ini, quiet = FALSE)
 #> Warning in CPL_gdalvectortranslate(source, destination, options, oo, doo, : GDAL Message 1: Field
 #> 'highway' already exists. Renaming it as 'highway2'
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpO27VEM/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmpk3eoxB/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 191 features and 12 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1281,7 +1281,7 @@ oe_get("ITS Leeds", provider = "test", quiet = FALSE, force_vectortranslate = TR
 #> Starting with the vectortranslate operations on the input file!
 #> 0...10...20...30...40...50...60...70...80...90...100 - done.
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpO27VEM/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmpk3eoxB/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 189 features and 10 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1351,7 +1351,7 @@ oe_get("ITS Leeds", provider = "test", osmconf_ini = temp_ini, quiet = FALSE, ex
 #> Warning in CPL_gdalvectortranslate(source, destination, options, oo, doo, : GDAL Message 1: Field
 #> 'highway' already exists. Renaming it as 'highway2'
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpO27VEM/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmpk3eoxB/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 191 features and 12 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1434,7 +1434,7 @@ oe_get("ITS Leeds", vectortranslate_options = c("-t_srs", "EPSG:27700"), quiet =
 #> Starting with the vectortranslate operations on the input file!
 #> 0...10...20...30...40...50...60...70...80...90...100 - done.
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpO27VEM/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmpk3eoxB/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 189 features and 10 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1524,7 +1524,7 @@ its_leeds = oe_get("ITS Leeds", vectortranslate_options = my_vectortranslate, qu
 #> Starting with the vectortranslate operations on the input file!
 #> 0...10...20...30...40...50...60...70...80...90...100 - done.
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpO27VEM/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmpk3eoxB/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 76 features and 2 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1600,7 +1600,7 @@ its_small = oe_get("ITS Leeds", boundary = its_bbox)
 #> Starting with the vectortranslate operations on the input file!
 #> 0...10...20...30...40...50...60...70...80...90...100 - done.
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpO27VEM/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmpk3eoxB/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 5 features and 10 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1623,7 +1623,7 @@ its_small = oe_get(its_bbox, provider = "test")
 #> Starting with the vectortranslate operations on the input file!
 #> 0...10...20...30...40...50...60...70...80...90...100 - done.
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpO27VEM/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmpk3eoxB/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 5 features and 10 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1799,7 +1799,7 @@ colnames(oe_get(
 #> The chosen file was already detected in the download directory. Skip downloading.
 #> The corresponding gpkg file was already detected. Skip vectortranslate operations.
 #> Reading query `SELECT *, hstore_get_value(other_tags, 'bicycle') AS bicycle FROM lines'
-#> from data source `/tmp/RtmpO27VEM/test_its-example.gpkg' using driver `GPKG'
+#> from data source `/tmp/Rtmpk3eoxB/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 189 features and 11 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY

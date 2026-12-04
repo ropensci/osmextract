@@ -29,5 +29,5 @@ if (requireNamespace("withr", quietly = TRUE)) {
     oe_download_directory()
   )
 }
-#> [1] "/tmp/RtmpH3OA8O"
+#> [1] "/tmp/RtmpWPELbG"
 ```
