@@ -60,9 +60,9 @@ oe_get_boundary <- function(
     ...
 ) {
   if (length(name) != 1L || !is.character(name)) {
-    oe_stop(
-      .subclass = "osmext-name-get-boundary",
-      message = "The name argument must be a character vector of length one."
+    stop(
+      "The name argument must be a character vector of length one.",
+      call. = FALSE
     )
   }
 

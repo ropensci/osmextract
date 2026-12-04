@@ -30,11 +30,18 @@ test_that("oe_update(): simplest example works", {
   bi <- oe_get("Bouvet Island", provider = "openstreetmap_fr", quiet = TRUE)
 
   # Simplest example
-  expect_error(oe_update(quiet = TRUE), NA)
+  expect_no_error(oe_update(quiet = TRUE))
 
   # The oe_update() should have removed the .gpkg file
   expect_identical(
     object = list.files(oe_download_directory(), pattern = "gpkg$"),
     expected = character(0)
+  )
+
+  # Failures
+  empty_dir <- dir.create(paste0(tempdir(), "/empty_dir"))
+  expect_error(
+    oe_update(paste0(tempdir(), "/empty_dir")), 
+    class = "oe_update-emptyDownloadDirectory"
   )
 })

@@ -31,7 +31,6 @@ test_that("We can specify a path using ~", {
     ),
     class = "sf"
   )
-
 })
 
 test_that("The provider is overwritten when oe_match finds a different provider", {
