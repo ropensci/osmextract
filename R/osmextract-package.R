@@ -12,7 +12,8 @@ NULL
 # Adds additional bullet points to usethis::use_release_issue()
 release_bullets = function() {
   c(
-    "Update database for the providers"
+    "Update database for the providers", 
+    "Run covr::report() and fix"
   )
 }
 
