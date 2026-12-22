@@ -191,7 +191,15 @@ oe_download = function(
     }
   )
 
-  httr::stop_for_status(resp, "download data from the provider")
+  httr::stop_for_status(
+    x = resp, 
+    task = paste0(
+      "download data from the provider. ", 
+      "Please delete the downloaded file by running the following code ", 
+      "(possibly in a new R session): ", 
+      "file.remove(", dQuote(file_path, q = FALSE), ")"
+    )
+  )
 
   # A successful HTML status does not always mean that we downloaded an OSM
   # extract. In some weird cases and server bugs, providers may return invalid
