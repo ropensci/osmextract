@@ -521,8 +521,7 @@ valid_highway_values = c(
   "steps", "path", "cycleway", "rest_area", "services"
 )
 check_highway_filter = function(
-  highway_filter, 
-  valid_highway_values = valid_highway_values
+  highway_filter
 ) {
   choices = valid_highway_values
   invalid = setdiff(highway_filter, choices)
