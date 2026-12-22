@@ -176,6 +176,7 @@ oe_update = function(
     # Print a message
     oe_message(
       "The function is processing the file ", file, ".",
+      .subclass = "oe_update-processingFile", 
       quiet = quiet
     )
 
