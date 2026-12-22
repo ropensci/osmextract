@@ -514,12 +514,17 @@ collapse_function = function(x) {
 
 # function to ensure that the string values match the possible values for the
 # highway_filter parameter
-check_highway_filter = function(highway_filter) {
-  choices = c(
-    "busway", "cycleway", "footway", "living_street", "motorway", "path",
-    "pedestrian", "primary", "residential", "rest_area", "service",
-    "services", "steps", "tertiary", "track", "trunk", "unclassified"
-  )
+valid_highway_values = c(
+  "motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", 
+  "residential", "living_street", "service", "pedestrian", "track",
+  "bus_guideway", "escape", "raceway", "road", "busway", "footway", 
+  "steps", "path", "cycleway", "rest_area", "services"
+)
+check_highway_filter = function(
+  highway_filter, 
+  valid_highway_values = valid_highway_values
+) {
+  choices = valid_highway_values
   invalid = setdiff(highway_filter, choices)
   if (length(invalid) > 0L) {
     oe_stop(

@@ -36,10 +36,7 @@ attribute is automatically set to \code{"yes"}. Additionally, if a
 retained.}
 
 \item{highway_filter}{Character vector of highway types to keep. Ignored if
-\code{clean_output} is \code{FALSE}. Valid values are: \code{"busway"}, \code{"cycleway"},
-\code{"footway"}, \code{"living_street"}, \code{"motorway"}, \code{"path"}, \code{"pedestrian"},
-\code{"primary"}, \code{"residential"}, \code{"rest_area"}, \code{"service"}, \code{"services"},
-\code{"steps"}, \code{"tertiary"}, \code{"track"}, \code{"trunk"} and \code{"unclassified"}.}
+\code{clean_output} is \code{FALSE}. Valid values are: motorway, trunk, primary, secondary, tertiary, unclassified, residential, living_street, service, pedestrian, track, bus_guideway, escape, raceway, road, busway, footway, steps, path, cycleway, rest_area, services.}
 }
 \value{
 An \code{sf} object.
