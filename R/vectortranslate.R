@@ -536,34 +536,13 @@ process_boundary = function(
   boundary = NULL,
   boundary_type = c("spat", "clipsrc", "clipdst")
 ) {
-  # Starting from #313, boundary might be NA on purpose.
-  # FIXME: How to handle the case where, for whatever reason, boundary is like
-  # c(NA, valid_polygon)? For the moment I'll just bypass this situation and
-  # ignore any boundary arg which contains at least one NA.
-  if (anyNA(boundary) || is.null(boundary)) {
-    return(vectortranslate_options)
-  }
-
-  if (any(c("-spat", "-clipsrc", "-clipdst") %in% vectortranslate_options)) {
-    warning(
-      "The boundary argument is ignored since the vectortraslate_options ",
-      "already define a spatial filter",
-      call. = FALSE
-    )
-    return(vectortranslate_options)
-  }
-
-  # Match the boundary type
-  boundary_type = match.arg(boundary_type)
-
-  # Extract/convert the geometry (or just return the geometry if boundary is a
-  # sfc)
-  if (inherits(boundary, "bbox")) {
+  # The following ops are simpler if we assume that spatial object === sfc object. 
+  if (inherits(boundary, c("bbox", "sf"))) {
     boundary = sf::st_as_sfc(boundary)
   }
-  boundary = sf::st_geometry(boundary)
 
-  # Check the number of geometries
+  # Check the number of geometries. As documented, boundary might also be NULL or 
+  # NA but, in that case, length() returns 0 and 1 respectively. 
   if (length(boundary) > 1L) {
     warning(
       "The boundary is composed by more than one feature. Selecting the first.",
@@ -571,6 +550,22 @@ process_boundary = function(
     )
     boundary = boundary[1L]
   }
+
+  # I explicitly add is.na since, starting from #313, boundary might be NA on purpose. 
+  if (is.null(boundary) || is.na(boundary)) {
+    return(vectortranslate_options)
+  }
+
+  if (any(c("-spat", "-clipsrc", "-clipdst") %in% vectortranslate_options)) {
+    warning(
+      "The boundary argument is ignored since the vectortranslate_options ",
+      "already define a spatial filter",
+      call. = FALSE
+    )
+    return(vectortranslate_options)
+  }
+
+  boundary_type = match.arg(boundary_type)
 
   # Check that the object can be interpreted as a POLYGON
   stopifnot(sf::st_is(boundary, "POLYGON") || sf::st_is(boundary, "MULTIPOLYGON"))
