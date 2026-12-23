@@ -1,6 +1,7 @@
 ^osmextract\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
+^README\.qmd$
 ^README\.Rmd$
 ^README\.md$
 ^cran-comments\.md$

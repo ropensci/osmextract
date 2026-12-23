@@ -1,6 +1,9 @@
 ---
-output: github_document
+format: gfm
 ---
+
+<!-- NB: I NEED TO EXPLICITLY RUN quarto render README.qmd to render such .md file -->
+<!-- The default shortcut only previews the file -->
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
