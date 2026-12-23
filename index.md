@@ -29,8 +29,8 @@ download all cycleways in England using `osmdata`:
 ``` r
 
 library(osmdata)
-cycleways_england = opq("England") %>% 
-  add_osm_feature(key = "highway", value = "cycleway") %>% 
+cycleways_england = opq("England") |> 
+  add_osm_feature(key = "highway", value = "cycleway") |> 
   osmdata_sf()
 # Error in check_for_error(doc) : General overpass server error; returned:
 # The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. runtime error: Query timed out in "query" at line 4 after 26 seconds. 
@@ -58,7 +58,10 @@ par(mar = rep(0.1, 4))
 plot(sf::st_geometry(cycleways_england))
 ```
 
-![](reference/figures/89990770-22bf2480-dc83-11ea-9092-764594534959.png)
+![plot of chunk
+unnamed-chunk-3](reference/figures/89990770-22bf2480-dc83-11ea-9092-764594534959.png)
+
+plot of chunk unnamed-chunk-3
 
 The package is designed to complement `osmdata`, which has advantages
 over `osmextract` for small datasets: `osmdata` is likely to be quicker
@@ -96,8 +99,6 @@ Load the package with:
 ``` r
 
 library(osmextract)
-#> Data (c) OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright.
-#> Check the package website, https://docs.ropensci.org/osmextract/, for more details.
 ```
 
 To use alongside functionality in the `sf` package, we also recommend
@@ -106,16 +107,13 @@ attaching this geographic data package as follows:
 ``` r
 
 library(sf)
-#> Linking to GEOS 3.13.0, GDAL 3.10.1, PROJ 9.5.1; sf_use_s2() is TRUE
 ```
 
 ### Warnings:
 
 The functions defined in this package may return a warning message like
 
-``` R
-st_crs<- : replacing crs does not reproject data; use st_transform for that 
-```
+    st_crs<- : replacing crs does not reproject data; use st_transform for that 
 
 if the user is running an old version of GDAL (\<= 3.0.0) or PROJ (\<=
 6.0.0). See [here](https://github.com/r-spatial/sf/issues/1419) for more
@@ -143,15 +141,20 @@ imports the `lines` layer, but any layer can be read-in by changing the
 osm_lines = oe_get("Isle of Wight", stringsAsFactors = FALSE, quiet = TRUE)
 osm_points = oe_get("Isle of Wight", layer = "points", stringsAsFactors = FALSE, quiet = TRUE)
 nrow(osm_lines)
-#> [1] 52151
+#> [1] 54045
 nrow(osm_points)
-#> [1] 68880
+#> [1] 86685
 par(mar = rep(0, 4))
 plot(st_geometry(osm_lines), xlim = c(-1.59, -1.1), ylim = c(50.5, 50.8))
 plot(st_geometry(osm_points), xlim = c(-1.59, -1.1), ylim = c(50.5, 50.8))
 ```
 
-![](reference/figures/README-points-lines-iow-1.png)![](reference/figures/README-points-lines-iow-2.png)
+![plot of chunk
+points-lines-iow](reference/figures/README-points-lines-iow-1.png)![plot
+of chunk
+points-lines-iow](reference/figures/README-points-lines-iow-2.png)
+
+plot of chunk points-lines-iow
 
 The figures above give an insight into the volume and richness of data
 contained in OSM extracts. Even for a small island such as the Isle of
@@ -161,9 +164,8 @@ roads. The column names in the `osm_lines` object are as follows:
 ``` r
 
 names(osm_lines) # default variable names
-#>  [1] "osm_id"     "name"       "highway"    "waterway"   "aerialway" 
-#>  [6] "barrier"    "man_made"   "railway"    "z_order"    "other_tags"
-#> [11] "geometry"
+#>  [1] "osm_id"     "name"       "highway"    "waterway"   "aerialway"  "barrier"    "man_made"   "railway"   
+#>  [9] "z_order"    "other_tags" "geometry"
 ```
 
 Once imported, you can use all functions for data frames in base R and
@@ -178,7 +180,9 @@ osm_major_roads = osm_lines[osm_lines$highway %in% ht, ]
 plot(osm_major_roads["highway"], key.pos = 1)
 ```
 
-![](reference/figures/README-iow1-1.png)
+![plot of chunk iow1](reference/figures/README-iow1-1.png)
+
+plot of chunk iow1
 
 The same steps can be used to get other OSM datasets (examples not run):
 
