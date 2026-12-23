@@ -58,10 +58,7 @@ par(mar = rep(0.1, 4))
 plot(sf::st_geometry(cycleways_england))
 ```
 
-![plot of chunk
-unnamed-chunk-3](reference/figures/89990770-22bf2480-dc83-11ea-9092-764594534959.png)
-
-plot of chunk unnamed-chunk-3
+![](reference/figures/89990770-22bf2480-dc83-11ea-9092-764594534959.png)
 
 The package is designed to complement `osmdata`, which has advantages
 over `osmextract` for small datasets: `osmdata` is likely to be quicker
@@ -99,6 +96,8 @@ Load the package with:
 ``` r
 
 library(osmextract)
+#> Data (c) OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright.
+#> Check the package website, https://docs.ropensci.org/osmextract/, for more details.
 ```
 
 To use alongside functionality in the `sf` package, we also recommend
@@ -107,13 +106,16 @@ attaching this geographic data package as follows:
 ``` r
 
 library(sf)
+#> Linking to GEOS 3.12.2, GDAL 3.11.4, PROJ 9.4.1; sf_use_s2() is TRUE
 ```
 
 ### Warnings:
 
 The functions defined in this package may return a warning message like
 
-    st_crs<- : replacing crs does not reproject data; use st_transform for that 
+``` R
+st_crs<- : replacing crs does not reproject data; use st_transform for that 
+```
 
 if the user is running an old version of GDAL (\<= 3.0.0) or PROJ (\<=
 6.0.0). See [here](https://github.com/r-spatial/sf/issues/1419) for more
@@ -149,12 +151,9 @@ plot(st_geometry(osm_lines), xlim = c(-1.59, -1.1), ylim = c(50.5, 50.8))
 plot(st_geometry(osm_points), xlim = c(-1.59, -1.1), ylim = c(50.5, 50.8))
 ```
 
-![plot of chunk
-points-lines-iow](reference/figures/README-points-lines-iow-1.png)![plot
-of chunk
-points-lines-iow](reference/figures/README-points-lines-iow-2.png)
+![](reference/figures/README-points-lines-iow-1.png)
 
-plot of chunk points-lines-iow
+![](reference/figures/README-points-lines-iow-2.png)
 
 The figures above give an insight into the volume and richness of data
 contained in OSM extracts. Even for a small island such as the Isle of
@@ -164,8 +163,9 @@ roads. The column names in the `osm_lines` object are as follows:
 ``` r
 
 names(osm_lines) # default variable names
-#>  [1] "osm_id"     "name"       "highway"    "waterway"   "aerialway"  "barrier"    "man_made"   "railway"   
-#>  [9] "z_order"    "other_tags" "geometry"
+#>  [1] "osm_id"     "name"       "highway"    "waterway"   "aerialway" 
+#>  [6] "barrier"    "man_made"   "railway"    "z_order"    "other_tags"
+#> [11] "geometry"
 ```
 
 Once imported, you can use all functions for data frames in base R and
@@ -180,9 +180,7 @@ osm_major_roads = osm_lines[osm_lines$highway %in% ht, ]
 plot(osm_major_roads["highway"], key.pos = 1)
 ```
 
-![plot of chunk iow1](reference/figures/README-iow1-1.png)
-
-plot of chunk iow1
+![](reference/figures/README-iow1-1.png)
 
 The same steps can be used to get other OSM datasets (examples not run):
 
