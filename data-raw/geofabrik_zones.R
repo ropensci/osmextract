@@ -11,7 +11,10 @@ library(conflicted)
 conflict_prefer("filter", "dplyr", quiet = TRUE)
 
 # Download official description of geofabrik data.
-geofabrik_zones = st_read("https://download.geofabrik.de/index-v1.json", stringsAsFactors = FALSE) %>%
+geofabrik_zones = st_read(
+  "https://download.geofabrik.de/index-v1.json", 
+  stringsAsFactors = FALSE
+) |>
   janitor::clean_names()
 
 # Check the result
@@ -205,7 +208,7 @@ rm(size_table, parents)
 # - level = 4 are the subregions of level 3 (mainly related to some small areas
 # in Germany)
 
-geofabrik_zones = geofabrik_zones %>%
+geofabrik_zones = geofabrik_zones |>
   mutate(
     level = case_when(
       is.na(parent) ~ 1L,
@@ -218,7 +221,7 @@ geofabrik_zones = geofabrik_zones %>%
       )             ~ 4L,
       TRUE          ~ 3L
     )
-  ) %>%
+  ) |>
   select(id, name, parent, level, iso3166_1_alpha2, iso3166_2, pbf_file_size, everything())
 
 # Fix problem with S2 (see https://github.com/ropensci/osmextract/issues/194 and

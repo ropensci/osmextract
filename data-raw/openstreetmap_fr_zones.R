@@ -19,9 +19,9 @@ my_organize_osm_data = function(poly_folder, level, parent = NA, verbose = TRUE)
   }
 
   # Download and restructure poly folder
-  my_data = read_html(poly_folder) %>%
-    html_node("table") %>%
-    html_table() %>%
+  my_data = read_html(poly_folder) |>
+    html_node("table") |>
+    html_table() |>
     janitor::clean_names()
 
   # Extract poly files

@@ -223,8 +223,8 @@ test_that("spatial filters work with bbox objects", {
   )
   its_pbf = setup_pbf()
 
-  its_spat = oe_read(its_pbf, boundary = its_poly %>% sf::st_transform(27700), quiet = TRUE)
-  its_spat_bbox = oe_read(its_pbf, boundary = its_poly %>% sf::st_transform(27700) %>% sf::st_bbox(), quiet = TRUE)
+  its_spat = oe_read(its_pbf, boundary = its_poly |> sf::st_transform(27700), quiet = TRUE)
+  its_spat_bbox = oe_read(its_pbf, boundary = its_poly |> sf::st_transform(27700) |> sf::st_bbox(), quiet = TRUE)
   expect_gte(nrow(its_spat_bbox), nrow(its_spat))
 })
 
@@ -237,7 +237,7 @@ test_that("we can combine boundary = ... with other vectortranslate arguments", 
   )
   its_pbf = setup_pbf()
 
-  its_spat = oe_read(its_pbf, boundary = its_poly %>% sf::st_transform(27700), quiet = TRUE)
+  its_spat = oe_read(its_pbf, boundary = its_poly |> sf::st_transform(27700), quiet = TRUE)
   its_clipsrc = oe_read(its_pbf, boundary = its_poly, quiet = TRUE, boundary_type = "clipsrc")
   its_clipsrc_small = oe_read(its_pbf, boundary = its_poly, quiet = TRUE, boundary_type = "clipsrc", vectortranslate_options = c("-where", "highway = 'footway'"))
   expect_lte(nrow(its_clipsrc_small), nrow(its_spat))
