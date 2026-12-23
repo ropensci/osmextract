@@ -5,3 +5,6 @@
 inst/doc
 notes.R
 docs/
+
+/.quarto/
+**/*.quarto_ipynb
