@@ -1,5 +1,6 @@
 ---
 format: gfm
+default-image-extension: ""
 ---
 
 <!-- NB: I NEED TO EXPLICITLY RUN quarto render README.qmd to render such .md file -->
