@@ -120,9 +120,7 @@ oe_update = function(
   )
   osmpbf_files = grep(oe_regex, all_files, perl = TRUE, value = TRUE)
 
-  # Check if any file is bigger than 5e+8 bytes (500MB) and, in that case, it prompts an
-  # interactive menu or set max_file_size = Inf
-  if (any(file.size(file.path(download_directory, osmpbf_files)) > 5e+8)) {
+  if (any(file.size(file.path(download_directory, osmpbf_files)) > max_file_size)) {
     continue = 1L
     if (interactive()) {
       message("You are going to download one or more file(s) bigger than 500MB")
