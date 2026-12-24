@@ -150,9 +150,9 @@ oe_match("Leeds", provider = "bbbike")
 # "name" in the provider's database. You can also perform the matching 
 # operations using other columns:
 oe_match("RU", match_by = "iso3166_1_alpha2")
-# Run oe_providers() for reading a short description of all providers and
-# check the help pages of the corresponding databases to learn which fields
-# are present.
+# Hint: Run oe_providers() for reading a short description of all providers 
+# and check the help pages of the corresponding databases to learn 
+# which fields are present.
 
 # Beware of increasing the max string dist:
 oe_match("London", max_string_dist = 3, quiet = FALSE)

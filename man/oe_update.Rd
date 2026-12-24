@@ -31,7 +31,7 @@ interactive mode. Default: \code{5e+8}, half a gigabyte.}
 \code{stringsAsFactors} or \code{query}).}
 }
 \value{
-The path(s) of the \code{.osm.pbf} file(s) that were updated.
+The file names of the \code{.osm.pbf} file(s) that were updated.
 }
 \description{
 This function is used to re-download all \code{.osm.pbf} files stored in
