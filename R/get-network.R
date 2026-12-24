@@ -96,7 +96,6 @@
 #' # Copy the ITS file to tempdir() to make sure that the examples do not
 #' # require internet connection. You can skip the next 4 lines (and start
 #' # directly with oe_get_keys) when running the examples locally.
-#'
 #' its_pbf = file.path(tempdir(), "test_its-example.osm.pbf")
 #' file.copy(
 #'   from = system.file("its-example.osm.pbf", package = "osmextract"),
@@ -291,9 +290,11 @@ check_args_network = function(dots_args, oe_get_options) {
       "oe_get_network() works only with lines layer. Ignoring other values",
       call. = FALSE
     )
-    # Remove the layer
-    dots_args[["layer"]] = NULL
   }
+
+  # The layer arg is always set by the oe_get_options (otherwise, 
+  # at the end we might be duplicated or mismatching args)
+  dots_args[["layer"]] = NULL
 
   # Check the extra_tags argument and add all necessary values
   if (!is.null(dots_args[["extra_tags"]])) {
