@@ -354,7 +354,7 @@ oe_match.character = function(
 
     # 2. Check the other providers and, if there is an exact match, just return
     # the matched value from the other provider:
-    other_providers = setdiff(oe_available_providers(), provider)
+    other_providers = setdiff(oe_available_providers(), c(provider, "test"))
     exact_match = FALSE
     for (other_provider in other_providers) {
       if (match_by %!in% colnames(load_provider_data(other_provider))) {
