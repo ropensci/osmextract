@@ -201,8 +201,8 @@ oe_match("Leeds", provider = "bbbike")
 #> 
 
 # By default, the matching operations are performed through the column
-# "name" in the provider's database but this can be a problem. Hence,
-# you can perform the matching operations using other columns:
+# "name" in the provider's database. You can also perform the matching 
+# operations using other columns:
 oe_match("RU", match_by = "iso3166_1_alpha2")
 #> The input place was matched with: RU
 #> $url
@@ -211,12 +211,11 @@ oe_match("RU", match_by = "iso3166_1_alpha2")
 #> $file_size
 #> [1] 4080218931
 #> 
-# Run oe_providers() for reading a short description of all providers and
-# check the help pages of the corresponding databases to learn which fields
-# are present.
+# Hint: Run oe_providers() for reading a short description of all providers 
+# and check the help pages of the corresponding databases to learn 
+# which fields are present.
 
-# You can always increase the max_string_dist argument, but it can be
-# dangerous:
+# Beware of increasing the max string dist:
 oe_match("London", max_string_dist = 3, quiet = FALSE)
 #> The input place was matched with: Jordan
 #> $url
@@ -273,19 +272,8 @@ oe_match(c(9.1916, 45.4650)) # Milan, Duomo using CRS = 4326
 #> [1] 5.48e+08
 #> 
 
-# The following returns a warning since Berin is matched both
-# with Benin and Berlin
-oe_match("Berin", quiet = FALSE)
-#> The input place was matched with: Benin
-#> $url
-#> [1] "https://download.geofabrik.de/africa/benin-latest.osm.pbf"
-#> 
-#> $file_size
-#> [1] 4.5e+07
-#> 
-
-# If the input place does not match any zone in the chosen provider, then the
-# function will test the other providers:
+# If the input place does not match any zone in the chosen provider (starting 
+# from Geofabrik), then the function will test the other providers:
 oe_match("Leeds")
 #> No exact match found for place = Leeds and provider = geofabrik. Best match is Laos. 
 #> Checking the other providers...
@@ -308,6 +296,6 @@ oe_match("Milan")} # }
 yak = c(-120.51084, 46.60156)
 if (FALSE) { # \dontrun{
 oe_match(yak, level = 3) # error
-oe_match(yak, level = 2) # by default, level is equal to the maximum value
+oe_match(yak, level = 2) 
 oe_match(yak, level = 1)} # }
 ```

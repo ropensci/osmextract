@@ -49,7 +49,7 @@ oe_update(
 
 ## Value
 
-The path(s) of the `.osm.pbf` file(s) that were updated.
+The file names of the `.osm.pbf` file(s) that were updated.
 
 ## Details
 
