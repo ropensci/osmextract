@@ -275,7 +275,7 @@ is_valid_resp = function(resp) {
     return(FALSE)
   }
 
-  grepl("\\.osm\\.pbf$", url, perl = TRUE)
+  grepl("\\.osm\\.pbf$", url, perl = TRUE) || grepl("\\.gpkg$", url, perl = TRUE)
 }
 
 # Historical .osm.pbf files specified on geofabrik servers are something like
