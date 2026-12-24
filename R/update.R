@@ -102,7 +102,7 @@ oe_update = function(
       cat("The .gpkg files are going to be removed.\n")
     }
     file.remove(
-      file.path(download_directory, grep("\\.gpkg", all_files, value = TRUE))
+      file.path(download_directory, grep("\\.gpkg$", all_files, value = TRUE))
     )
     if (isFALSE(quiet)) {
       cat("The .gpkg files in download_directory were removed.\n")
