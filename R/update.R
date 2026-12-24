@@ -46,7 +46,7 @@
 #'   the meaning of `mtime` and `ctime` depends on the OS and the file system.
 #'   Check [file.info()].
 #'
-#' @return The path(s) of the `.osm.pbf` file(s) that were updated.
+#' @return The file names of the `.osm.pbf` file(s) that were updated.
 #' @export
 #' @examples
 #' \dontrun{
