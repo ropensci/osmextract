@@ -37,16 +37,14 @@
   function checks the age (in terms of file creation time) of historical
   `.osm.pbf` files detected in the chosen download directory and raises
   a warning if the matched file is older than 365 days. The numerical
-  threshold can be modified using the `osmextract.stale_days` option.
-  This warning might represent a useful remainder to refresh old and
-  possibly outdated extracts
+  threshold can be modified using the `osmextract.stale_days` option
   ([\#329](https://github.com/ropensci/osmextract/issues/329))
 
 #### BUG FIXES
 
 - [`oe_download()`](https://docs.ropensci.org/osmextract/reference/oe_download.md)
   now checks that a downloaded file really holds an OSM extract before
-  reporting success. Some providers answer a request for a path that
+  reporting success. Some providers may answer a request for a path that
   does not exist with an HTTP 200 status and a small HTML page. That
   page was previously written to disk and returned as if it were a valid
   `.osm.pbf` file, and since
@@ -57,9 +55,7 @@
 - [`oe_download()`](https://docs.ropensci.org/osmextract/reference/oe_download.md)
   now reports the age of an already downloaded file, and suggests
   `force_download = TRUE` once it is older than
-  `options("osmextract.stale_days")` days (30 by default). Previously an
-  indefinitely old extract was reused without any indication that it
-  might be out of date.
+  `options("osmextract.stale_days")` days (365 by default).
 
 #### MINOR CHANGES
 
