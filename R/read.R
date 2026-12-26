@@ -142,7 +142,7 @@ oe_read = function(
       gregexpr("\\w+", layer_raw[[1]], perl = TRUE)
     )
 
-    if (length(layer_clean) != 1L) {
+    if (length(layer_clean[[1L]]) != 1L) {
       oe_stop(
         .subclass = "oe_read-errorInQuery2",
         message = paste0(
