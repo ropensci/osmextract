@@ -32,17 +32,16 @@
 #'
 #' If the input place is specified as a character vector and there are multiple
 #' plausible matches between the input place and the `match_by` column, then the
-#' function will return a warning and it will select the first match. See
-#' Examples. On the other hand, if the approximate string distance between the
-#' input `place` and the best match in `match_by` column is greater than
-#' `max_string_dist`, then the function will look for exact matches (i.e.
-#' `max_string_dist = 0`) in the other supported providers. If it finds an exact
-#' match, then it will return the corresponding URL. Otherwise, if `match_by` is
-#' equal to `"name"`, then it will try to geolocate the input `place` using the
-#' [Nominatim API](https://nominatim.org/release-docs/develop/api/Overview/),
-#' and then it will perform a spatial matching operation (see Examples and
-#' introductory vignette), while, if `match_by != "name"`, then it will return
-#' an error.
+#' function will select the first match. See Examples. On the other hand, if the
+#' approximate string distance between the input `place` and the best match in
+#' `match_by` column is greater than `max_string_dist`, then the function will
+#' look for exact matches (i.e. `max_string_dist = 0`) in the other supported
+#' providers. If it finds an exact match, then it will return the corresponding
+#' URL. Otherwise, if `match_by` is equal to `"name"`, then it will try to
+#' geolocate the input `place` using the [Nominatim
+#' API](https://nominatim.org/release-docs/develop/api/Overview/), and then it
+#' will perform a spatial matching operation (see Examples and introductory
+#' vignette), while, if `match_by != "name"`, then it will return an error.
 #'
 #' The fields `iso3166_1_alpha2` and `iso3166_2` are used by Geofabrik provider
 #' to perform matching operations using [ISO 3166-1
