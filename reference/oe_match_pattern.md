@@ -12,6 +12,9 @@ for an exploratory analysis and an easy match. See Examples.
 ``` r
 oe_match_pattern(pattern, ...)
 
+# Default S3 method
+oe_match_pattern(pattern, ...)
+
 # S3 method for class 'numeric'
 oe_match_pattern(pattern, full_row = FALSE, ...)
 
