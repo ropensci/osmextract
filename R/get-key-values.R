@@ -147,7 +147,7 @@ oe_get_keys.default = function(
     .subclass = "oe_get_keys-noSupport",
     message = paste0(
       "At the moment there is no support for objects of class ",
-      class(zone)[1], ". ",
+      toString(class(zone)), ". ",
       "Feel free to open a new issue at github.com/ropensci/osmextract."
     )
   )

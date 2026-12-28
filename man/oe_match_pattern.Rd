@@ -2,6 +2,7 @@
 % Please edit documentation in R/match.R
 \name{oe_match_pattern}
 \alias{oe_match_pattern}
+\alias{oe_match_pattern.default}
 \alias{oe_match_pattern.numeric}
 \alias{oe_match_pattern.sf}
 \alias{oe_match_pattern.bbox}
@@ -10,6 +11,8 @@
 \title{Check patterns in the provider's databases}
 \usage{
 oe_match_pattern(pattern, ...)
+
+\method{oe_match_pattern}{default}(pattern, ...)
 
 \method{oe_match_pattern}{numeric}(pattern, full_row = FALSE, ...)
 

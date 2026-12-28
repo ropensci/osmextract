@@ -114,7 +114,7 @@ oe_match.default = function(place, ...) {
     .subclass = "oe_match_NoSupportForClass",
     message = paste0(
       "At the moment there is no support for matching objects of class ",
-      class(place)[1], ".",
+      toString(class(place)), ".",
       " Feel free to open a new issue at github.com/ropensci/osmextract"
     )
   )
@@ -470,6 +470,20 @@ oe_match.character = function(
 oe_match_pattern = function(pattern, ...) {
   UseMethod("oe_match_pattern")
 }
+
+#' @name oe_match_pattern
+#' @export
+oe_match_pattern.default = function(pattern, ...) {
+  oe_stop(
+    .subclass = "oe_match_pattern_NoSupportForClass",
+    message = paste0(
+      "At the moment there is no support for matching objects of class ",
+      toString(class(pattern)), ".",
+      " Feel free to open a new issue at github.com/ropensci/osmextract"
+    )
+  )
+}
+
 
 #' @name oe_match_pattern
 #' @export
