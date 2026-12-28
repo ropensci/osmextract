@@ -110,6 +110,9 @@ deleted and an error is raised.
 #> $file_size
 #> [1] 40792
 #> 
+#> $provider
+#> [1] "test"
+#> 
 
 if (FALSE) { # \dontrun{
 oe_download(

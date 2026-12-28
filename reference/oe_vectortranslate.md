@@ -230,6 +230,9 @@ be tuned during the vectortranslate process.
 #> $file_size
 #> [1] 40792
 #> 
+#> $provider
+#> [1] "test"
+#> 
 
 # Copy ITS file to tempdir so that the examples do not require internet
 # connection. You can skip the next 3 lines (and start directly with
@@ -311,7 +314,7 @@ oe_vectortranslate(
 #> Starting with the vectortranslate operations on the input file!
 #> 0...10...20...30...40...50...60...70...80...90...100 - done.
 #> Finished the vectortranslate operations on the input file!
-#> [1] "/tmp/Rtmpeq5SrN/test_its-example.gpkg"
+#> [1] "/tmp/Rtmptqojsc/test_its-example.gpkg"
 sf::st_layers(its_gpkg, do_count = TRUE)
 #> Driver: GPKG 
 #> Available layers:

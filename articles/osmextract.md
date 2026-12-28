@@ -170,6 +170,9 @@ oe_match("Italy")
 #> 
 #> $file_size
 #> [1] 2e+09
+#> 
+#> $provider
+#> [1] "geofabrik"
 oe_match("Leeds", provider = "bbbike")
 #> The input place was matched with: Leeds
 #> $url
@@ -177,6 +180,9 @@ oe_match("Leeds", provider = "bbbike")
 #> 
 #> $file_size
 #> [1] 38177699
+#> 
+#> $provider
+#> [1] "bbbike"
 ```
 
 The geographical zone is chosen by calculating the Approximate String
@@ -200,6 +206,9 @@ oe_match("RU", match_by = "iso3166_1_alpha2")
 #> 
 #> $file_size
 #> [1] 4080218931
+#> 
+#> $provider
+#> [1] "geofabrik"
 oe_match("US", match_by = "iso3166_1_alpha2")
 #> The input place was matched with: US
 #> $url
@@ -207,6 +216,9 @@ oe_match("US", match_by = "iso3166_1_alpha2")
 #> 
 #> $file_size
 #> [1] 1.1e+10
+#> 
+#> $provider
+#> [1] "geofabrik"
 ```
 
 There are a few scenarios where the `iso3166-1 alpha2` codes in
@@ -318,6 +330,9 @@ oe_match("Comunitat Valenciana", provider = "openstreetmap_fr")
 #> 
 #> $file_size
 #> [1] 152737006
+#> 
+#> $provider
+#> [1] "openstreetmap_fr"
 ```
 
 The parameter `max_string_dist` (default value is 1) represents the
@@ -335,6 +350,9 @@ oe_match("Milan", max_string_dist = 2)
 #> 
 #> $file_size
 #> [1] 2.16e+08
+#> 
+#> $provider
+#> [1] "geofabrik"
 ```
 
 The parameter `max_string_dist` is always set to 0 if `match_by`
@@ -356,6 +374,9 @@ oe_match("Leeds")
 #> 
 #> $file_size
 #> [1] 38177699
+#> 
+#> $provider
+#> [1] "bbbike"
 oe_match("London")
 #> No exact match found for place = London and provider = geofabrik. Best match is Jordan. 
 #> Checking the other providers...
@@ -365,6 +386,9 @@ oe_match("London")
 #> 
 #> $file_size
 #> [1] 189372355
+#> 
+#> $provider
+#> [1] "bbbike"
 oe_match("Vatican City")
 #> No exact match found for place = Vatican City and provider = geofabrik. Best match is Tianjin. 
 #> Checking the other providers...
@@ -374,6 +398,9 @@ oe_match("Vatican City")
 #> 
 #> $file_size
 #> [1] 771128
+#> 
+#> $provider
+#> [1] "openstreetmap_fr"
 ```
 
 Finally, if there is no exact match with any of the supported providers
@@ -395,6 +422,8 @@ oe_match("Milan")
 #> [1] "https://download.geofabrik.de/europe/italy/nord-ovest-latest.osm.pbf"
 #> $file_size
 #> [1] 416306623
+#> $provider
+#> [1] "geofabrik"
 ```
 
 #### Finding zones based on geographic inputs
@@ -417,6 +446,9 @@ oe_match(milan_duomo)
 #> 
 #> $file_size
 #> [1] 5.48e+08
+#> 
+#> $provider
+#> [1] "geofabrik"
 ```
 
 If the input `place` intersects multiple geographically nested areas and
@@ -437,12 +469,18 @@ oe_match(yak, level = 1, quiet = TRUE)
 #> 
 #> $file_size
 #> [1] 18897856102
+#> 
+#> $provider
+#> [1] "geofabrik"
 oe_match(yak, level = 2, quiet = TRUE)
 #> $url
 #> [1] "https://download.geofabrik.de/north-america/us/washington-latest.osm.pbf"
 #> 
 #> $file_size
 #> [1] 3.37e+08
+#> 
+#> $provider
+#> [1] "geofabrik"
 try(oe_match(yak, level = 3, quiet = TRUE))
 #> Error : The input place does not intersect any area at the chosen level.
 ```
@@ -471,6 +509,9 @@ oe_match(milan_leeds)
 #> 
 #> $file_size
 #> [1] 34144990003
+#> 
+#> $provider
+#> [1] "geofabrik"
 ```
 
 The same operations work with `LINESTRING` or `POLYGON` objects:
@@ -490,6 +531,9 @@ oe_match(milan_leeds_linestring)
 #> 
 #> $file_size
 #> [1] 34144990003
+#> 
+#> $provider
+#> [1] "geofabrik"
 ```
 
 The input `place` can also be specified using a numeric vector of
@@ -505,6 +549,9 @@ oe_match(c(9.1916, 45.4650)) # Duomo di Milano using EPSG: 4326
 #> 
 #> $file_size
 #> [1] 5.48e+08
+#> 
+#> $provider
+#> [1] "geofabrik"
 ```
 
 Finally, to reduce unnecessary computational resources and save
@@ -521,6 +568,9 @@ sections that can be matched as follows:
 #> 
 #> $file_size
 #> [1] 40792
+#> 
+#> $provider
+#> [1] "test"
 ```
 
 #### Matching historical OSM extracts
@@ -563,6 +613,9 @@ oe_match("Leeds", provider = "bbbike", version = "200101")
 #> 
 #> $file_size
 #> [1] 38177699
+#> 
+#> $provider
+#> [1] "bbbike"
 ```
 
 or if the input `place` is not matched with Geofabrik provider.
@@ -579,6 +632,9 @@ oe_match("Leeds", version = "200101")
 #> 
 #> $file_size
 #> [1] 38177699
+#> 
+#> $provider
+#> [1] "bbbike"
 ```
 
 Beware that the default value, i.e. `"latest"`, selects an *always
@@ -617,7 +673,7 @@ returned by `tools::R_user_dir("osmextract", "data")` (see
 ``` r
 
 oe_download_directory()
-#> [1] "/tmp/RtmpSvdbZt"
+#> [1] "/tmp/Rtmps2uJWY"
 ```
 
 Another relevant alternative for temporary downloads might be
@@ -936,7 +992,7 @@ So, for example, the following code can be used for reading-in the
 ``` r
 
 oe_read(its_gpkg)
-#> Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 189 features and 12 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1004,7 +1060,7 @@ will ignore the conversion step.
 ``` r
 
 oe_read(its_pbf, skip_vectortranslate = TRUE, quiet = FALSE)
-#> Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.osm.pbf' using driver `OSM'
+#> Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.osm.pbf' using driver `OSM'
 #> Simple feature collection with 189 features and 10 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1082,7 +1138,7 @@ its_lines = oe_get("ITS Leeds")
 #> The input place was matched with: ITS Leeds
 #> The chosen file was already detected in the download directory. Skip downloading.
 #> The corresponding gpkg file was already detected. Skip vectortranslate operations.
-#> Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 189 features and 12 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1212,7 +1268,7 @@ oe_get("ITS Leeds", provider = "test", osmconf_ini = temp_ini, quiet = FALSE)
 #> Warning in CPL_gdalvectortranslate(source, destination, options, oo, doo, : GDAL Message 1: Field
 #> 'highway' already exists. Renaming it as 'highway2'
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 191 features and 12 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1281,7 +1337,7 @@ oe_get("ITS Leeds", provider = "test", quiet = FALSE, force_vectortranslate = TR
 #> Starting with the vectortranslate operations on the input file!
 #> 0...10...20...30...40...50...60...70...80...90...100 - done.
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 189 features and 10 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1351,7 +1407,7 @@ oe_get("ITS Leeds", provider = "test", osmconf_ini = temp_ini, quiet = FALSE, ex
 #> Warning in CPL_gdalvectortranslate(source, destination, options, oo, doo, : GDAL Message 1: Field
 #> 'highway' already exists. Renaming it as 'highway2'
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 191 features and 12 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1434,7 +1490,7 @@ oe_get("ITS Leeds", vectortranslate_options = c("-t_srs", "EPSG:27700"), quiet =
 #> Starting with the vectortranslate operations on the input file!
 #> 0...10...20...30...40...50...60...70...80...90...100 - done.
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 189 features and 10 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1524,7 +1580,7 @@ its_leeds = oe_get("ITS Leeds", vectortranslate_options = my_vectortranslate, qu
 #> Starting with the vectortranslate operations on the input file!
 #> 0...10...20...30...40...50...60...70...80...90...100 - done.
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 76 features and 2 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1600,7 +1656,7 @@ its_small = oe_get("ITS Leeds", boundary = its_bbox)
 #> Starting with the vectortranslate operations on the input file!
 #> 0...10...20...30...40...50...60...70...80...90...100 - done.
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 5 features and 10 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1623,7 +1679,7 @@ its_small = oe_get(its_bbox, provider = "test")
 #> Starting with the vectortranslate operations on the input file!
 #> 0...10...20...30...40...50...60...70...80...90...100 - done.
 #> Finished the vectortranslate operations on the input file!
-#> Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'
+#> Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 5 features and 10 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY
@@ -1799,7 +1855,7 @@ colnames(oe_get(
 #> The chosen file was already detected in the download directory. Skip downloading.
 #> The corresponding gpkg file was already detected. Skip vectortranslate operations.
 #> Reading query `SELECT *, hstore_get_value(other_tags, 'bicycle') AS bicycle FROM lines'
-#> from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'
+#> from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'
 #> Simple feature collection with 189 features and 11 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XY

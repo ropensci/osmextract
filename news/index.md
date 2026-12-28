@@ -39,6 +39,9 @@
   a warning if the matched file is older than 365 days. The numerical
   threshold can be modified using the `osmextract.stale_days` option
   ([\#329](https://github.com/ropensci/osmextract/issues/329))
+- [`oe_match()`](https://docs.ropensci.org/osmextract/reference/oe_match.md)
+  returns a list with three elements (previously it was two) which
+  additionally includes the name of the matched provider.
 
 #### BUG FIXES
 

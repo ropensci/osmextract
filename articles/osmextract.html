@@ -216,13 +216,19 @@ providers. For example:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
 <span><span class="co">#&gt; [1] 2e+09</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "geofabrik"</span></span>
 <span><span class="fu"><a href="../reference/oe_match.html">oe_match</a></span><span class="op">(</span><span class="st">"Leeds"</span>, provider <span class="op">=</span> <span class="st">"bbbike"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; The input place was matched with: Leeds</span></span>
 <span><span class="co">#&gt; $url</span></span>
 <span><span class="co">#&gt; [1] "https://download.bbbike.org/osm/bbbike/Leeds/Leeds.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 38177699</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 38177699</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "bbbike"</span></span></code></pre></div>
 <p>The geographical zone is chosen by calculating the Approximate String
 Distance (<code>?adist()</code>) between the input <code>place</code>
 and one of the fields in the provider’s dataset. Then, the function
@@ -242,13 +248,19 @@ codes</a>:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
 <span><span class="co">#&gt; [1] 4080218931</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "geofabrik"</span></span>
 <span><span class="fu"><a href="../reference/oe_match.html">oe_match</a></span><span class="op">(</span><span class="st">"US"</span>, match_by <span class="op">=</span> <span class="st">"iso3166_1_alpha2"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; The input place was matched with: US</span></span>
 <span><span class="co">#&gt; $url</span></span>
 <span><span class="co">#&gt; [1] "https://download.geofabrik.de/north-america/us-latest.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 1.1e+10</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 1.1e+10</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "geofabrik"</span></span></code></pre></div>
 <p>There are a few scenarios where the <code>iso3166-1 alpha2</code>
 codes in <code>geofabrik_data</code> cannot be used since there are no
 per-country extracts (e.g. Israel and Palestine):</p>
@@ -339,7 +351,10 @@ each provider’s data:</p>
 <span><span class="co">#&gt; [1] "http://download.openstreetmap.fr/extracts/europe/spain/comunitat_valenciana-latest.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 152737006</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 152737006</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "openstreetmap_fr"</span></span></code></pre></div>
 <p>The parameter <code>max_string_dist</code> (default value is 1)
 represents the maximum tolerable distance between the input place and
 the closest match in <code>match_by</code> column. This value can always
@@ -353,7 +368,10 @@ matches:</p>
 <span><span class="co">#&gt; [1] "https://download.geofabrik.de/asia/iran-latest.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 2.16e+08</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 2.16e+08</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "geofabrik"</span></span></code></pre></div>
 <p>The parameter <code>max_string_dist</code> is always set to 0 if
 <code>match_by</code> argument is equal to <code>iso3166_1_alpha2</code>
 or <code>iso3166_2</code>.</p>
@@ -371,6 +389,9 @@ providers. For example:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
 <span><span class="co">#&gt; [1] 38177699</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "bbbike"</span></span>
 <span><span class="fu"><a href="../reference/oe_match.html">oe_match</a></span><span class="op">(</span><span class="st">"London"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; No exact match found for place = London and provider = geofabrik. Best match is Jordan. </span></span>
 <span><span class="co">#&gt; Checking the other providers...</span></span>
@@ -380,6 +401,9 @@ providers. For example:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
 <span><span class="co">#&gt; [1] 189372355</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "bbbike"</span></span>
 <span><span class="fu"><a href="../reference/oe_match.html">oe_match</a></span><span class="op">(</span><span class="st">"Vatican City"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; No exact match found for place = Vatican City and provider = geofabrik. Best match is Tianjin. </span></span>
 <span><span class="co">#&gt; Checking the other providers...</span></span>
@@ -388,7 +412,10 @@ providers. For example:</p>
 <span><span class="co">#&gt; [1] "http://download.openstreetmap.fr/extracts/europe/vatican_city-latest.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 771128</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 771128</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "openstreetmap_fr"</span></span></code></pre></div>
 <p>Finally, if there is no exact match with any of the supported
 providers and <code>match_by</code> argument is equal to
 <code>"name"</code>, then <code><a href="../reference/oe_match.html">oe_match()</a></code> will use the <a href="https://nominatim.org/release-docs/develop/api/Overview/" class="external-link">Nominatim
@@ -403,7 +430,9 @@ operation (explained below):</p>
 <span><span class="co">#&gt; $url</span></span>
 <span><span class="co">#&gt; [1] "https://download.geofabrik.de/europe/italy/nord-ovest-latest.osm.pbf"</span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 416306623</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 416306623</span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "geofabrik"</span></span></code></pre></div>
 <div class="section level4">
 <h4 id="finding-zones-based-on-geographic-inputs">Finding zones based on geographic inputs<a class="anchor" aria-label="anchor" href="#finding-zones-based-on-geographic-inputs"></a>
 </h4>
@@ -425,7 +454,10 @@ area).</p>
 <span><span class="co">#&gt; [1] "https://download.geofabrik.de/europe/italy/nord-ovest-latest.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 5.48e+08</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 5.48e+08</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "geofabrik"</span></span></code></pre></div>
 <p>If the input <code>place</code> intersects multiple geographically
 nested areas and the argument <code>level</code> is equal to
 <code>NULL</code> (the default value), then <code><a href="../reference/oe_match.html">oe_match()</a></code>
@@ -443,12 +475,18 @@ and <code>4</code> the subregions:</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
 <span><span class="co">#&gt; [1] 18897856102</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "geofabrik"</span></span>
 <span><span class="fu"><a href="../reference/oe_match.html">oe_match</a></span><span class="op">(</span><span class="va">yak</span>, level <span class="op">=</span> <span class="fl">2</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $url</span></span>
 <span><span class="co">#&gt; [1] "https://download.geofabrik.de/north-america/us/washington-latest.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
 <span><span class="co">#&gt; [1] 3.37e+08</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "geofabrik"</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu"><a href="../reference/oe_match.html">oe_match</a></span><span class="op">(</span><span class="va">yak</span>, level <span class="op">=</span> <span class="fl">3</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Error : The input place does not intersect any area at the chosen level.</span></span></code></pre></div>
 <p>If there are multiple OSM extracts intersecting the input
@@ -470,7 +508,10 @@ area that contains all of them.</p>
 <span><span class="co">#&gt; [1] "https://download.geofabrik.de/europe-latest.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 34144990003</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 34144990003</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "geofabrik"</span></span></code></pre></div>
 <p>The same operations work with <code>LINESTRING</code> or
 <code>POLYGON</code> objects:</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
@@ -486,7 +527,10 @@ area that contains all of them.</p>
 <span><span class="co">#&gt; [1] "https://download.geofabrik.de/europe-latest.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 34144990003</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 34144990003</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "geofabrik"</span></span></code></pre></div>
 <p>The input <code>place</code> can also be specified using a numeric
 vector of coordinates. In that case, the CRS is assumed to be <a href="https://spatialreference.org/ref/epsg/4326/" class="external-link">EPSG:4326</a>:</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
@@ -496,7 +540,10 @@ vector of coordinates. In that case, the CRS is assumed to be <a href="https://s
 <span><span class="co">#&gt; [1] "https://download.geofabrik.de/europe/italy/nord-ovest-latest.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 5.48e+08</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 5.48e+08</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "geofabrik"</span></span></code></pre></div>
 <p>Finally, to reduce unnecessary computational resources and save
 bandwidth/electricity, we will use a small OSM extract in subsequent
 sections that can be matched as follows:</p>
@@ -508,7 +555,10 @@ sections that can be matched as follows:</p>
 <span><span class="co">#&gt; [1] "https://github.com/ropensci/osmextract/raw/master/inst/its-example.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 40792</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 40792</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "test"</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="matching-historical-osm-extracts">Matching historical OSM extracts<a class="anchor" aria-label="anchor" href="#matching-historical-osm-extracts"></a>
@@ -544,7 +594,10 @@ ignored (with a warning message) if you select a different provider</p>
 <span><span class="co">#&gt; [1] "https://download.bbbike.org/osm/bbbike/Leeds/Leeds.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 38177699</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 38177699</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "bbbike"</span></span></code></pre></div>
 <p>or if the input <code>place</code> is not matched with Geofabrik
 provider.</p>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
@@ -557,7 +610,10 @@ provider.</p>
 <span><span class="co">#&gt; [1] "https://download.bbbike.org/osm/bbbike/Leeds/Leeds.osm.pbf"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $file_size</span></span>
-<span><span class="co">#&gt; [1] 38177699</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 38177699</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $provider</span></span>
+<span><span class="co">#&gt; [1] "bbbike"</span></span></code></pre></div>
 <!-- TODO: Get in contact with Geofabrik to check the status of historical OSM extract.  -->
 <p>Beware that the default value, i.e. <code>"latest"</code>, selects an
 <em>always evolving</em> OSM extract. On the other hand, historical OSM
@@ -591,7 +647,7 @@ R-related user-specific data directory returned by
 <code><a href="https://rdrr.io/r/tools/userdir.html" class="external-link">?tools::R_user_dir</a></code>):</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/oe_download_directory.html">oe_download_directory</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/RtmpSvdbZt"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "/tmp/Rtmps2uJWY"</span></span></code></pre></div>
 <p>Another relevant alternative for temporary downloads might be
 <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code>. Use this if you want to avoid persisting
 downloaded files between R sessions.</p>
@@ -876,7 +932,7 @@ path or URL.</p>
 <code>its-gpkg</code> file:</p>
 <div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/oe_read.html">oe_read</a></span><span class="op">(</span><span class="va">its_gpkg</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'</span></span>
+<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'</span></span>
 <span><span class="co">#&gt; Simple feature collection with 189 features and 12 fields</span></span>
 <span><span class="co">#&gt; Geometry type: LINESTRING</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
@@ -939,7 +995,7 @@ file, the vectortranslate operations can be skipped using the parameter
 will ignore the conversion step.</p>
 <div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/oe_read.html">oe_read</a></span><span class="op">(</span><span class="va">its_pbf</span>, skip_vectortranslate <span class="op">=</span> <span class="cn">TRUE</span>, quiet <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.osm.pbf' using driver `OSM'</span></span>
+<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.osm.pbf' using driver `OSM'</span></span>
 <span><span class="co">#&gt; Simple feature collection with 189 features and 10 fields</span></span>
 <span><span class="co">#&gt; Geometry type: LINESTRING</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
@@ -1013,7 +1069,7 @@ follows:</p>
 <span><span class="co">#&gt; The input place was matched with: ITS Leeds</span></span>
 <span><span class="co">#&gt; The chosen file was already detected in the download directory. Skip downloading.</span></span>
 <span><span class="co">#&gt; The corresponding gpkg file was already detected. Skip vectortranslate operations.</span></span>
-<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'</span></span>
+<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'</span></span>
 <span><span class="co">#&gt; Simple feature collection with 189 features and 12 fields</span></span>
 <span><span class="co">#&gt; Geometry type: LINESTRING</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
@@ -1113,7 +1169,7 @@ file:</p>
 <span><span class="co">#&gt; Warning in CPL_gdalvectortranslate(source, destination, options, oo, doo, : GDAL Message 1: Field</span></span>
 <span><span class="co">#&gt; 'highway' already exists. Renaming it as 'highway2'</span></span>
 <span><span class="co">#&gt; Finished the vectortranslate operations on the input file!</span></span>
-<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'</span></span>
+<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'</span></span>
 <span><span class="co">#&gt; Simple feature collection with 191 features and 12 fields</span></span>
 <span><span class="co">#&gt; Geometry type: LINESTRING</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
@@ -1178,7 +1234,7 @@ file:</p>
 <span><span class="co">#&gt; Starting with the vectortranslate operations on the input file!</span></span>
 <span><span class="co">#&gt; 0...10...20...30...40...50...60...70...80...90...100 - done.</span></span>
 <span><span class="co">#&gt; Finished the vectortranslate operations on the input file!</span></span>
-<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'</span></span>
+<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'</span></span>
 <span><span class="co">#&gt; Simple feature collection with 189 features and 10 fields</span></span>
 <span><span class="co">#&gt; Geometry type: LINESTRING</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
@@ -1245,7 +1301,7 @@ ignored (with a warning message), if you are using an ad-hoc
 <span><span class="co">#&gt; Warning in CPL_gdalvectortranslate(source, destination, options, oo, doo, : GDAL Message 1: Field</span></span>
 <span><span class="co">#&gt; 'highway' already exists. Renaming it as 'highway2'</span></span>
 <span><span class="co">#&gt; Finished the vectortranslate operations on the input file!</span></span>
-<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'</span></span>
+<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'</span></span>
 <span><span class="co">#&gt; Simple feature collection with 191 features and 12 fields</span></span>
 <span><span class="co">#&gt; Geometry type: LINESTRING</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
@@ -1326,7 +1382,7 @@ performing vectortranslate operations:</p>
 <span><span class="co">#&gt; Starting with the vectortranslate operations on the input file!</span></span>
 <span><span class="co">#&gt; 0...10...20...30...40...50...60...70...80...90...100 - done.</span></span>
 <span><span class="co">#&gt; Finished the vectortranslate operations on the input file!</span></span>
-<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'</span></span>
+<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'</span></span>
 <span><span class="co">#&gt; Simple feature collection with 189 features and 10 fields</span></span>
 <span><span class="co">#&gt; Geometry type: LINESTRING</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
@@ -1407,7 +1463,7 @@ that will be passed to <code>ogr2ogr:</code></p>
 <span><span class="co">#&gt; Starting with the vectortranslate operations on the input file!</span></span>
 <span><span class="co">#&gt; 0...10...20...30...40...50...60...70...80...90...100 - done.</span></span>
 <span><span class="co">#&gt; Finished the vectortranslate operations on the input file!</span></span>
-<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'</span></span>
+<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'</span></span>
 <span><span class="co">#&gt; Simple feature collection with 76 features and 2 fields</span></span>
 <span><span class="co">#&gt; Geometry type: LINESTRING</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
@@ -1473,7 +1529,7 @@ via the argument <code>boundary</code>:</p>
 <span><span class="co">#&gt; Starting with the vectortranslate operations on the input file!</span></span>
 <span><span class="co">#&gt; 0...10...20...30...40...50...60...70...80...90...100 - done.</span></span>
 <span><span class="co">#&gt; Finished the vectortranslate operations on the input file!</span></span>
-<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'</span></span>
+<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'</span></span>
 <span><span class="co">#&gt; Simple feature collection with 5 features and 10 fields</span></span>
 <span><span class="co">#&gt; Geometry type: LINESTRING</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
@@ -1491,7 +1547,7 @@ the spatial clipping operation:</p>
 <span><span class="co">#&gt; Starting with the vectortranslate operations on the input file!</span></span>
 <span><span class="co">#&gt; 0...10...20...30...40...50...60...70...80...90...100 - done.</span></span>
 <span><span class="co">#&gt; Finished the vectortranslate operations on the input file!</span></span>
-<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'</span></span>
+<span><span class="co">#&gt; Reading layer `lines' from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'</span></span>
 <span><span class="co">#&gt; Simple feature collection with 5 features and 10 fields</span></span>
 <span><span class="co">#&gt; Geometry type: LINESTRING</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>
@@ -1645,7 +1701,7 @@ rerunning the <code><a href="../reference/oe_vectortranslate.html">oe_vectortran
 <span><span class="co">#&gt; The chosen file was already detected in the download directory. Skip downloading.</span></span>
 <span><span class="co">#&gt; The corresponding gpkg file was already detected. Skip vectortranslate operations.</span></span>
 <span><span class="co">#&gt; Reading query `SELECT *, hstore_get_value(other_tags, 'bicycle') AS bicycle FROM lines'</span></span>
-<span><span class="co">#&gt; from data source `/tmp/RtmpSvdbZt/test_its-example.gpkg' using driver `GPKG'</span></span>
+<span><span class="co">#&gt; from data source `/tmp/Rtmps2uJWY/test_its-example.gpkg' using driver `GPKG'</span></span>
 <span><span class="co">#&gt; Simple feature collection with 189 features and 11 fields</span></span>
 <span><span class="co">#&gt; Geometry type: LINESTRING</span></span>
 <span><span class="co">#&gt; Dimension:     XY</span></span>

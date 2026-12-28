@@ -166,10 +166,11 @@ performed through a spatial operation.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list with two elements, named <code>url</code> and <code>file_size</code>. The first
-element is the URL of the <code>.osm.pbf</code> file associated with the input
-<code>place</code>, while the second element is the size of the file in bytes (which
-may be <code>NULL</code> or <code>NA</code>)</p>
+    <p>A list with three elements, named <code>url</code>, <code>file_size</code>, and <code>provider</code>.
+The first element is the URL of the <code>.osm.pbf</code> file associated with the
+input <code>place</code>, the second element is the size of the file in bytes (which
+may be <code>NULL</code> or <code>NA</code>), and the third element is the name of the
+matched provider (which might be different from the chosen provider).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -186,17 +187,15 @@ the same <code>level</code> intersecting the input place, then the function will
 the area whose centroid is closest to the input place.</p>
 <p>If the input place is specified as a character vector and there are multiple
 plausible matches between the input place and the <code>match_by</code> column, then the
-function will return a warning and it will select the first match. See
-Examples. On the other hand, if the approximate string distance between the
-input <code>place</code> and the best match in <code>match_by</code> column is greater than
-<code>max_string_dist</code>, then the function will look for exact matches (i.e.
-<code>max_string_dist = 0</code>) in the other supported providers. If it finds an exact
-match, then it will return the corresponding URL. Otherwise, if <code>match_by</code> is
-equal to <code>"name"</code>, then it will try to geolocate the input <code>place</code> using the
-<a href="https://nominatim.org/release-docs/develop/api/Overview/" class="external-link">Nominatim API</a>,
-and then it will perform a spatial matching operation (see Examples and
-introductory vignette), while, if <code>match_by != "name"</code>, then it will return
-an error.</p>
+function will select the first match. See Examples. On the other hand, if the
+approximate string distance between the input <code>place</code> and the best match in
+<code>match_by</code> column is greater than <code>max_string_dist</code>, then the function will
+look for exact matches (i.e. <code>max_string_dist = 0</code>) in the other supported
+providers. If it finds an exact match, then it will return the corresponding
+URL. Otherwise, if <code>match_by</code> is equal to <code>"name"</code>, then it will try to
+geolocate the input <code>place</code> using the <a href="https://nominatim.org/release-docs/develop/api/Overview/" class="external-link">Nominatim API</a>, and then it
+will perform a spatial matching operation (see Examples and introductory
+vignette), while, if <code>match_by != "name"</code>, then it will return an error.</p>
 <p>The fields <code>iso3166_1_alpha2</code> and <code>iso3166_2</code> are used by Geofabrik provider
 to perform matching operations using <a href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2" class="external-link">ISO 3166-1 alpha-2</a> and <a href="https://en.wikipedia.org/wiki/ISO_3166-2" class="external-link">ISO 3166-2</a> codes. See
 <a href="geofabrik_zones.html">geofabrik_zones</a> for more details.</p>
@@ -217,6 +216,9 @@ to perform matching operations using <a href="https://en.wikipedia.org/wiki/ISO_
 <span class="r-out co"><span class="r-pr">#&gt;</span> $file_size</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2e+09</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $provider</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "geofabrik"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># The default provider is "geofabrik", but we can change that:</span></span></span>
 <span class="r-in"><span><span class="fu">oe_match</span><span class="op">(</span><span class="st">"Leeds"</span>, provider <span class="op">=</span> <span class="st">"bbbike"</span><span class="op">)</span></span></span>
@@ -226,6 +228,9 @@ to perform matching operations using <a href="https://en.wikipedia.org/wiki/ISO_
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $file_size</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 38177699</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $provider</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "bbbike"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># By default, the matching operations are performed through the column</span></span></span>
@@ -238,6 +243,9 @@ to perform matching operations using <a href="https://en.wikipedia.org/wiki/ISO_
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $file_size</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 4080218931</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $provider</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "geofabrik"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># Hint: Run oe_providers() for reading a short description of all providers </span></span></span>
 <span class="r-in"><span><span class="co"># and check the help pages of the corresponding databases to learn </span></span></span>
@@ -252,6 +260,9 @@ to perform matching operations using <a href="https://en.wikipedia.org/wiki/ISO_
 <span class="r-out co"><span class="r-pr">#&gt;</span> $file_size</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2.9e+07</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $provider</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "geofabrik"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Match the input zone using an sfc object:</span></span></span>
 <span class="r-in"><span><span class="va">milan_duomo</span> <span class="op">=</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/sfc.html" class="external-link">st_sfc</a></span><span class="op">(</span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st.html" class="external-link">st_point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1514924</span>, <span class="fl">5034552</span><span class="op">)</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">3003</span><span class="op">)</span></span></span>
@@ -263,6 +274,9 @@ to perform matching operations using <a href="https://en.wikipedia.org/wiki/ISO_
 <span class="r-out co"><span class="r-pr">#&gt;</span> $file_size</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5.48e+08</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $provider</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "geofabrik"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="va">leeds</span> <span class="op">=</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/sfc.html" class="external-link">st_sfc</a></span><span class="op">(</span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st.html" class="external-link">st_point</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">430147.8</span>, <span class="fl">433551.5</span><span class="op">)</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">27700</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">oe_match</span><span class="op">(</span><span class="va">leeds</span>, provider <span class="op">=</span> <span class="st">"bbbike"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> The input place was matched with Leeds. </span>
@@ -271,6 +285,9 @@ to perform matching operations using <a href="https://en.wikipedia.org/wiki/ISO_
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $file_size</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 38177699</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $provider</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "bbbike"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># If you specify more than one sfg object, then oe_match will select the OSM</span></span></span>
@@ -288,6 +305,9 @@ to perform matching operations using <a href="https://en.wikipedia.org/wiki/ISO_
 <span class="r-out co"><span class="r-pr">#&gt;</span> $file_size</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 34144990003</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $provider</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "geofabrik"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Match the input zone using a numeric vector of coordinates</span></span></span>
 <span class="r-in"><span><span class="co"># (in which case crs = 4326 is assumed)</span></span></span>
@@ -298,6 +318,9 @@ to perform matching operations using <a href="https://en.wikipedia.org/wiki/ISO_
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $file_size</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5.48e+08</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $provider</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "geofabrik"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># If the input place does not match any zone in the chosen provider (starting </span></span></span>
@@ -311,6 +334,9 @@ to perform matching operations using <a href="https://en.wikipedia.org/wiki/ISO_
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $file_size</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 38177699</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $provider</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "bbbike"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># If the input place cannot be exactly matched with any zone in any provider,</span></span></span>

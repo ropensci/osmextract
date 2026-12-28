@@ -40,18 +40,27 @@ oe_match(lima, provider = "geofabrik")
 #> 
 #> $file_size
 #> [1] 2.28e+08
+#> 
+#> $provider
+#> [1] "geofabrik"
 oe_match(lima, provider = "bbbike")
 #> $url
 #> [1] "https://download.bbbike.org/osm/bbbike/Lima/Lima.osm.pbf"
 #> 
 #> $file_size
 #> [1] 29546437
+#> 
+#> $provider
+#> [1] "bbbike"
 oe_match(lima, provider = "openstreetmap_fr")
 #> $url
 #> [1] "http://download.openstreetmap.fr/extracts/south-america-latest.osm.pbf"
 #> 
 #> $file_size
 #> [1] 4379408462
+#> 
+#> $provider
+#> [1] "openstreetmap_fr"
 ```
 
 We can see that:

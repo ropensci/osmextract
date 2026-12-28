@@ -128,10 +128,11 @@ oe_match(
 
 ## Value
 
-A list with two elements, named `url` and `file_size`. The first element
-is the URL of the `.osm.pbf` file associated with the input `place`,
-while the second element is the size of the file in bytes (which may be
-`NULL` or `NA`)
+A list with three elements, named `url`, `file_size`, and `provider`.
+The first element is the URL of the `.osm.pbf` file associated with the
+input `place`, the second element is the size of the file in bytes
+(which may be `NULL` or `NA`), and the third element is the name of the
+matched provider (which might be different from the chosen provider).
 
 ## Details
 
@@ -151,14 +152,14 @@ area whose centroid is closest to the input place.
 
 If the input place is specified as a character vector and there are
 multiple plausible matches between the input place and the `match_by`
-column, then the function will return a warning and it will select the
-first match. See Examples. On the other hand, if the approximate string
-distance between the input `place` and the best match in `match_by`
-column is greater than `max_string_dist`, then the function will look
-for exact matches (i.e. `max_string_dist = 0`) in the other supported
-providers. If it finds an exact match, then it will return the
-corresponding URL. Otherwise, if `match_by` is equal to `"name"`, then
-it will try to geolocate the input `place` using the [Nominatim
+column, then the function will select the first match. See Examples. On
+the other hand, if the approximate string distance between the input
+`place` and the best match in `match_by` column is greater than
+`max_string_dist`, then the function will look for exact matches (i.e.
+`max_string_dist = 0`) in the other supported providers. If it finds an
+exact match, then it will return the corresponding URL. Otherwise, if
+`match_by` is equal to `"name"`, then it will try to geolocate the input
+`place` using the [Nominatim
 API](https://nominatim.org/release-docs/develop/api/Overview/), and then
 it will perform a spatial matching operation (see Examples and
 introductory vignette), while, if `match_by != "name"`, then it will
@@ -189,6 +190,9 @@ oe_match("Italy")
 #> $file_size
 #> [1] 2e+09
 #> 
+#> $provider
+#> [1] "geofabrik"
+#> 
 
 # The default provider is "geofabrik", but we can change that:
 oe_match("Leeds", provider = "bbbike")
@@ -198,6 +202,9 @@ oe_match("Leeds", provider = "bbbike")
 #> 
 #> $file_size
 #> [1] 38177699
+#> 
+#> $provider
+#> [1] "bbbike"
 #> 
 
 # By default, the matching operations are performed through the column
@@ -210,6 +217,9 @@ oe_match("RU", match_by = "iso3166_1_alpha2")
 #> 
 #> $file_size
 #> [1] 4080218931
+#> 
+#> $provider
+#> [1] "geofabrik"
 #> 
 # Hint: Run oe_providers() for reading a short description of all providers 
 # and check the help pages of the corresponding databases to learn 
@@ -224,6 +234,9 @@ oe_match("London", max_string_dist = 3, quiet = FALSE)
 #> $file_size
 #> [1] 2.9e+07
 #> 
+#> $provider
+#> [1] "geofabrik"
+#> 
 
 # Match the input zone using an sfc object:
 milan_duomo = sf::st_sfc(sf::st_point(c(1514924, 5034552)), crs = 3003)
@@ -235,6 +248,9 @@ oe_match(milan_duomo, quiet = FALSE)
 #> $file_size
 #> [1] 5.48e+08
 #> 
+#> $provider
+#> [1] "geofabrik"
+#> 
 leeds = sf::st_sfc(sf::st_point(c(430147.8, 433551.5)), crs = 27700)
 oe_match(leeds, provider = "bbbike")
 #> The input place was matched with Leeds. 
@@ -243,6 +259,9 @@ oe_match(leeds, provider = "bbbike")
 #> 
 #> $file_size
 #> [1] 38177699
+#> 
+#> $provider
+#> [1] "bbbike"
 #> 
 
 # If you specify more than one sfg object, then oe_match will select the OSM
@@ -260,6 +279,9 @@ oe_match(milan_leeds)
 #> $file_size
 #> [1] 34144990003
 #> 
+#> $provider
+#> [1] "geofabrik"
+#> 
 
 # Match the input zone using a numeric vector of coordinates
 # (in which case crs = 4326 is assumed)
@@ -270,6 +292,9 @@ oe_match(c(9.1916, 45.4650)) # Milan, Duomo using CRS = 4326
 #> 
 #> $file_size
 #> [1] 5.48e+08
+#> 
+#> $provider
+#> [1] "geofabrik"
 #> 
 
 # If the input place does not match any zone in the chosen provider (starting 
@@ -283,6 +308,9 @@ oe_match("Leeds")
 #> 
 #> $file_size
 #> [1] 38177699
+#> 
+#> $provider
+#> [1] "bbbike"
 #> 
 
 # If the input place cannot be exactly matched with any zone in any provider,
