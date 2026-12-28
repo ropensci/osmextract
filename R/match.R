@@ -7,16 +7,16 @@
 #' @inheritParams oe_get
 #' @param ... arguments passed to other methods
 #'
-#' @return A list with two elements, named `url` and `file_size`. The first
-#'   element is the URL of the `.osm.pbf` file associated with the input
-#'   `place`, while the second element is the size of the file in bytes (which
-#'   may be `NULL` or `NA`)
+#' @return A list with three elements, named `url`, `file_size`, and `provider`.
+#'   The first element is the URL of the `.osm.pbf` file associated with the
+#'   input `place`, the second element is the size of the file in bytes (which
+#'   may be `NULL` or `NA`), and the third element is the name of the
+#'   matched provider (which might be different from the chosen provider). 
 #' @export
 #'
 #' @seealso [oe_providers()] and [oe_match_pattern()].
 #'
 #' @details
-#'
 #' If the input place is specified as a spatial object (either `sf` or `sfc`),
 #' then the function will return a geographical area that completely contains
 #' the object (or an error). The argument `level` (which must be specified as an
@@ -232,12 +232,11 @@ oe_match.sfc = function(
     file_size <- NA  # The file size is not available for older versions
   }
 
-  # Return a list with the URL and the file_size of the matched place
-  result = list(
+  list(
     url = url,
-    file_size = file_size
+    file_size = file_size, 
+    provider = provider
   )
-  result
 }
 
 #' @inheritParams oe_get
@@ -376,14 +375,6 @@ oe_match.character = function(
         .subclass = "oe_match_exactStringFound"
       )
 
-      # If oe_match finds an exact match in one of the "other" providers and
-      # oe_match is called from another function (i.e. the parent.frame is not
-      # the global env), then we should also redefine the provider argument in
-      # the calling env. See https://github.com/ropensci/osmextract/issues/245
-      if (!identical(parent.frame(), .GlobalEnv)) {
-        assign("provider", other_provider, envir = parent.frame())
-      }
-
       return(
        oe_match(
          place = place,
@@ -444,11 +435,11 @@ oe_match.character = function(
     file_size <- NA  # The file size is not available for older versions
   }
 
-  result = list(
+  list(
     url = url,
-    file_size = file_size
+    file_size = file_size, 
+    provider = provider
   )
-  result
 }
 
 #' Check patterns in the provider's databases

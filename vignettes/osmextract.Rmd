@@ -208,6 +208,8 @@ oe_match("Milan")
 #> [1] "https://download.geofabrik.de/europe/italy/nord-ovest-latest.osm.pbf"
 #> $file_size
 #> [1] 416306623
+#> $provider
+#> [1] "geofabrik"
 ```
 
 ### Finding zones based on geographic inputs

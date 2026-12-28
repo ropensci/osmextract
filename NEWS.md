@@ -8,6 +8,7 @@
 * The output of `oe_get()` and `oe_read()` (plus related functions) returns an `sf` object with precision forcefully set equal to 1e7, following the indications in the [OSM wiki](https://wiki.openstreetmap.org/wiki/Node) that coordinates are reported using a precision of 7 decimal places in latitude and longitude. The old behaviour (i.e. precision = 0) can be restored by executing `options(osmextract.precision = 0)`. This modification is ignored when output CRS != `EPSG:4326` ([#323](https://github.com/ropensci/osmextract/issues/323))
 * The `oe_download()` function checks that the downloaded file always corresponds to an OSM extract with `.osm.pbf` extension and, if not, removes the file. This might be useful in case of server hiccups ([#330](https://github.com/ropensci/osmextract/pull/330)) 
 * The `oe_download()` function checks the age (in terms of file creation time) of historical `.osm.pbf` files detected in the chosen download directory and raises a warning if the matched file is older than 365 days. The numerical threshold can be modified using the `osmextract.stale_days` option ([#329](https://github.com/ropensci/osmextract/issues/329))
+* `oe_match()` returns a list with three elements (previously it was two) which additionally includes the name of the matched provider. 
 
 ### BUG FIXES
 

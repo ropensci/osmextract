@@ -270,6 +270,7 @@ oe_get <- function(
   # osmext-download function.
   file_url <- matched_zone[["url"]]
   file_size <- matched_zone[["file_size"]]
+  provider <- matched_zone[["provider"]]
 
   # If place is an sf/sfc polygon or bbox, use it as boundary. See also #313 and
   # #314.The following !identical(x, NA) is required since is.na(NULL) returns

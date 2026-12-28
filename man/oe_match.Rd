@@ -98,10 +98,11 @@ in \code{\link[=oe_match]{oe_match()}} to understand why this parameter is impor
 performed through a spatial operation.}
 }
 \value{
-A list with two elements, named \code{url} and \code{file_size}. The first
-element is the URL of the \code{.osm.pbf} file associated with the input
-\code{place}, while the second element is the size of the file in bytes (which
-may be \code{NULL} or \code{NA})
+A list with three elements, named \code{url}, \code{file_size}, and \code{provider}.
+The first element is the URL of the \code{.osm.pbf} file associated with the
+input \code{place}, the second element is the size of the file in bytes (which
+may be \code{NULL} or \code{NA}), and the third element is the name of the
+matched provider (which might be different from the chosen provider).
 }
 \description{
 This function is used to match an input \code{place} with the URL of a \code{.osm.pbf}
