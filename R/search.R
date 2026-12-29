@@ -33,7 +33,11 @@ oe_search = function(
     # the following is like ?q = place&limit=1&format=geojson
     query = list(q = place, limit = 1, format = "geojson"),
     httr::write_disk(destfile, overwrite = TRUE),
-    httr::timeout(300L)
+    httr::timeout(300L), 
+    httr::user_agent(paste0(
+      "osmextract v", utils::packageVersion("osmextract"), 
+      " (https://github.com/ropensci/osmextract)"
+    ))
   )
   httr::stop_for_status(result, "look up location with Nominatim API")
 
